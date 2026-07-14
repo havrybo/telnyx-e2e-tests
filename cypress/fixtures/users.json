@@ -1,0 +1,7 @@
+{
+    "validUser": {
+        "firstName": "Test",
+        "lastName": "User",
+        "password": "ValidPass123!"
+    }
+}

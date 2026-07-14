@@ -1,0 +1,11 @@
+node_modules/
+.vscode/
+.idea/
+build/
+.DS_Store
+
+# Cypress generated artifacts
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+*.log
