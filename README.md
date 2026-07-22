@@ -6,25 +6,29 @@ End-to-end test suite for the [Telnyx Careers](https://telnyx.com/careers) page 
 the sign-up form, built with **Cypress** and **TypeScript** using the **Page Object
 Model (POM)**. The suite automates ten ISTQB-style test cases (TC-C-01 … TC-C-10)
 covering page load, navigation, the mobile menu, department and job listings, an
-external Greenhouse posting, the Intercom chat widget, responsiveness, and negative
-email validation on the sign-up form.
+external Greenhouse posting, the Intercom chat widget, responsiveness, and email
+validation on the sign-up form.
 
 ```
 telnyx-careers-tests/
 ├─ cypress/
 │  ├─ e2e/
-│  │  ├─ careersPage.cy.ts        // TC-C-01, 05, 06, 09
-│  │  ├─ navigation.cy.ts         // TC-C-02, 03, 04
-│  │  ├─ jobs.cy.ts               // TC-C-07
-│  │  ├─ chat.cy.ts               // TC-C-08
-│  │  └─ signupValidation.cy.ts   // TC-C-10 (random email in spec)
-│  ├─ pages/
-│  │  ├─ basePage.ts              // shared header locators + actions
-│  │  ├─ careersPage.ts
-│  │  ├─ homePage.ts
-│  │  └─ signUpPage.ts
+│  │  ├─ specs/
+│  │  │  ├─ careersPage.cy.ts     // TC-C-01, 02, 05, 09
+│  │  │  ├─ homePage.cy.ts        // TC-C-03, 04
+│  │  │  ├─ jobListings.cy.ts     // TC-C-06, 07
+│  │  │  ├─ chat.cy.ts            // TC-C-08
+│  │  │  └─ signUpValidation.cy.ts// TC-C-10, 11
+│  │  └─ pages/
+│  │     ├─ basePage.ts           // shared header locators + actions
+│  │     ├─ careersPage.ts
+│  │     ├─ homePage.ts
+│  │     └─ signUpPage.ts
+│  ├─ helper/
+│  │  ├─ dataGenerator.ts         // faker-based random user / email data
+│  │  └─ viewports.ts             // shared viewport presets
 │  ├─ fixtures/
-│  │  └─ users.json               // valid user data
+│  │  └─ expectedContent.json     // expected texts, URLs and menu options
 │  └─ support/
 ├─ .github/workflows/cypress.yml
 ├─ cypress.config.ts
@@ -32,10 +36,26 @@ telnyx-careers-tests/
 └─ README.md
 ```
 
+Each spec file covers a single page or functional module, so suites can be
+maintained and run independently (`npx cypress run --spec cypress/e2e/specs/homePage.cy.ts`).
+
 Page objects expose locators as constant arrow functions inside an `element` object;
 shared header behaviour lives in `basePage.ts`, which `CareersPage` and `HomePage`
 extend. Specs interact only through page-object methods — no raw selectors in spec
 files.
+
+### Test data
+
+Static expectations (headings, URLs, menu options) live in `cypress/fixtures`, while
+every user-specific value is generated per run with [`@faker-js/faker`] in
+`cypress/helper/dataGenerator.ts`:
+
+```ts
+const user = generateUser();                               // random name, email, password
+const user = generateUser({ email: generateInvalidEmail() }); // random but invalid email
+```
+
+This keeps tests independent of hard-coded data and re-runnable without clean-up.
 
 ## Requirements
 

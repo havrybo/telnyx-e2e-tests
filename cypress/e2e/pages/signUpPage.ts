@@ -1,3 +1,5 @@
+import { User } from '../../helper/dataGenerator';
+
 class SignUpPage {
     element = {
         email: () => cy.get('#sign-up-email'),
@@ -21,6 +23,13 @@ class SignUpPage {
 
     fillPassword(value: string) {
         this.element.password().type(value);
+    }
+
+    /** Fills everything except the email so a spec can control the email separately. */
+    fillPersonalDetails(user: User) {
+        this.fillFirstName(user.firstName);
+        this.fillLastName(user.lastName);
+        this.fillPassword(user.password);
     }
 
     typeEmail(value: string) {

@@ -1,0 +1,23 @@
+{
+    "careersPage": {
+        "heading": "Shape your future at Telnyx",
+        "title": "Careers at Telnyx - Is connectivity in your DNA?",
+        "minDepartments": 5
+    },
+    "homePage": {
+        "url": "https://telnyx.com/",
+        "heading": "Infrastructure for real-time agents"
+    },
+    "signUpPage": {
+        "url": "https://telnyx.com/sign-up",
+        "invalidEmailError": "Please enter a valid email address."
+    },
+    "mobileMenuOptions": [
+        "Products",
+        "Solutions",
+        "Pricing",
+        "Why Telnyx",
+        "Resources",
+        "Developers"
+    ]
+}

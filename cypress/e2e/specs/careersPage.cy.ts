@@ -1,36 +1,43 @@
 import careersPage from '../pages/careersPage';
+import homePage from '../pages/homePage';
+import expected from '../../fixtures/expectedContent.json';
+import { viewports } from '../../helper/viewports';
 
 describe('Careers Page', () => {
-    it('TC-C-01: Careers page loads with correct hero and title', () => {
+    beforeEach(() => {
         careersPage.visit();
-        careersPage.getHeading().should('have.text', 'Shape your future at Telnyx');
-        careersPage.getTitle().should('include', 'Careers at Telnyx - Is connectivity in your DNA?');
+    });
+
+    it('TC-C-01: Careers page loads with correct hero and title', () => {
+        careersPage.getHeading().should('have.text', expected.careersPage.heading);
+        careersPage.getTitle().should('include', expected.careersPage.title);
+    });
+
+    it('TC-C-02: Telnyx logo returns to the home page', () => {
+        careersPage.clickLogo();
+        cy.url().should('eq', expected.homePage.url);
+        homePage.getHeading().should('have.text', expected.homePage.heading);
     });
 
     it('TC-C-05: Department sections are rendered on the careers page', () => {
-        careersPage.visit();
         careersPage.getDepartmentHeadings()
-            .should('have.length.at.least', 5)
+            .should('have.length.at.least', expected.careersPage.minDepartments)
             .each(($heading) => {
                 cy.wrap($heading).should('be.visible').and('not.have.text', '');
             });
     });
+});
 
-    it('TC-C-06: Every job listing shows a title link and a location', () => {
+describe('Careers Page - mobile layout', () => {
+    beforeEach(() => {
+        cy.viewport(viewports.mobile.width, viewports.mobile.height);
         careersPage.visit();
-        careersPage.getJobLinks().each(($link) => {
-            cy.wrap($link).should('be.visible').and('not.have.text', '');
-            cy.wrap($link).next().should('not.have.text', '');
-        });
     });
 
     it('TC-C-09: Careers page reflows to mobile with content fitting the viewport', () => {
-        const mobileWidth = 375;
-        cy.viewport(mobileWidth, 812);
-        careersPage.visit();
         careersPage.getMobileMenu().should('be.visible');
         careersPage.getHeading().then(($heading) => {
-            expect($heading[0].getBoundingClientRect().right).to.be.at.most(mobileWidth);
+            expect($heading[0].getBoundingClientRect().right).to.be.at.most(viewports.mobile.width);
         });
     });
 });
